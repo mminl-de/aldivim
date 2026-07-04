@@ -151,12 +151,12 @@ require "which-key".add {
 	{ "<leader>gs", builtin.git_status, desc = "View git status" },
 	{ "<leader>gl", builtin.git_commits, desc = "Find git commits" },
 	--+ if !julian
-	{ "<leader>gg", group = "gitsigns" },
-	{ "<leader>ggb", ":Gitsigns blame<cr>", desc = "Open blame" },
-	{ "<leader>ggd", ":Gitsigns diffthis HEAD<cr>", desc = "Diff with HEAD" },
-	{ "<leader>ggl", ":Gitsigns toggle_current_line_blame<cr>", desc = "Toggle current line blame" },
-	{ "<leader>ggs", ":Gitsigns toggle_signs<cr>", desc = "Toggle guffer signs" },
-	{ "<leader>ggw", ":Gitsigns toggle_word_diff<cr>", desc = "Toggle word diffs" },
+	{ "<leader>v", group = "gitsigns" },
+	{ "<leader>vb", ":Gitsigns blame<cr>", desc = "Open blame" },
+	{ "<leader>vd", ":Gitsigns diffthis HEAD<cr>", desc = "Diff with HEAD" },
+	{ "<leader>vl", ":Gitsigns toggle_current_line_blame<cr>", desc = "Toggle current line blame" },
+	{ "<leader>vs", ":Gitsigns toggle_signs<cr>", desc = "Toggle guffer signs" },
+	{ "<leader>vw", ":Gitsigns toggle_word_diff<cr>", desc = "Toggle word diffs" },
 	--+ end
 
 	-- terminal

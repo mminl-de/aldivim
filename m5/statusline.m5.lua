@@ -1,7 +1,27 @@
 local vim = vim
 local icons = require "nvim-web-devicons"
 
---+ if !julian
+--+ if julian
+vim.o.statusline = table.concat({
+	" %<%f %h%w%m%r %{%",
+	"get(b:,'gitsigns_status','') %}%{%",
+	"v:lua.require('vim._core.util').term_exitcode() %}%=%{%",
+	"luaeval('(package.loaded[''vim.ui''] and",
+		"vim.api.nvim_get_current_win() == tonumber(vim.g.actual_curwin or -1) and",
+		"vim.ui.progress_status()) or",
+		"'''' ')%}%{%",
+	"'%-10.S ' %}%{%",
+	"exists('b:keymap_name') ? '<'..b:keymap_name..'> ' : '' %}%{%",
+	"&busy > 0 ? '◐ ' : '' %}%{%",
+	"luaeval('(package.loaded[''vim.diagnostic''] and",
+		"next(vim.diagnostic.count()) and",
+		"vim.diagnostic.status() .. '' '') or",
+		"'''' ') %}%{%",
+	"'%-14.(%l,%c%V%) %y %P' %} "
+}, " ")
+--+ end
+
+--+ if sergey
 local function gitsigns()
 	local dict = vim.b.gitsigns_status_dict
 	if not dict then return "" end
@@ -31,7 +51,6 @@ local function gitsigns()
 	table.insert(result, " ")
 	return table.concat(result)
 end
---+ end
 
 -- TODO CONSIDER REMOVE
 local function progress()
@@ -70,9 +89,7 @@ end
 function _G.my_statusline()
 	return table.concat({
 		" ", -- left padding
-		--+ if !julian
 		gitsigns(),
-		--+ end
 		diagnostics(),
 		"%=", -- alignment separator
 		filetype(),
@@ -88,3 +105,4 @@ function _G.my_statusline()
 end
 
 vim.o.statusline = "%{%v:lua.my_statusline()%}"
+--+ end
