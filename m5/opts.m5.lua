@@ -10,7 +10,7 @@ opt.relativenumber = true
 -- colorscheme
 --+ if julian
 vim.cmd.colorscheme "monokai-pro-spectrum"
---+ else
+--+ else if danin | sergey
 vim.cmd.colorscheme "catppuccin-mocha"
 --+ end
 
@@ -35,7 +35,7 @@ opt.softtabstop = 4
 opt.shiftwidth = 4
 --+ if danin
 opt.expandtab = true
---+ else
+--+ else if sergey | julian
 opt.expandtab = false
 --+ end
 opt.smartindent = true
@@ -64,7 +64,7 @@ opt.backup = false
 -- scrolloff
 --+ if sergey
 opt.scrolloff = 32
---+ else
+--+ else if danin | julian
 opt.scrolloff = 5
 --+ end
 
@@ -81,7 +81,7 @@ g.loaded_perl_provider = 0
 g.loaded_python3_provider = 0
 g.loaded_ruby_provider = 0
 
---+ if !sergey
+--+ if julian | danin
 -- floating windows
 opt.winborder = "rounded"
 --+ end

@@ -40,7 +40,7 @@ load_lsps {
 	{ name = "ts_ls" },
 	{ name = "zls" },
 
-	--+ if !danin
+	--+ if sergey | julian
 	{
 		name = "dartls",
 		config = {
@@ -61,7 +61,7 @@ load_lsps {
 	},
 	--+ end
 
-	--+ if !sergey
+	--+ if danin | julian
 	{ name = "jdtls" },
 	{ name = "pyright" },
 	--+ end

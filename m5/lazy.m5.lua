@@ -31,7 +31,7 @@ local kind_icons = {
 	TypeParameter = "󰅲",
 }
 
---+ if !danin
+--+ if julian | sergey
 vim.api.nvim_create_autocmd("ColorScheme", { callback = function()
 	local bg = vim.api.nvim_get_hl(0, { name = "NormalFloat", link = false }).bg
 	if not bg then return end
@@ -92,7 +92,7 @@ require "lazy".setup({
 	},
 	--+ end
 
-	--+ if !julian
+	--+ if sergey | danin
 	-- icons for other plugins
 	"nvim-tree/nvim-web-devicons",
 	--+ end
@@ -110,16 +110,12 @@ require "lazy".setup({
 					section_separators = { left = "𜷄", right = "𜵟" },
 					component_separators = { left = "𜹘", right = "𜹘" }
 				},
-				--+ if !danin
 				sections = {
 					lualine_x = {
-						--+ if sergey
 						"encoding",
-						--+ end
 						"filetype"
 					}
 				}
-				--+ end
 			}
 		end
 	},
@@ -136,13 +132,13 @@ require "lazy".setup({
 		config = function()
 			local telescope = require "telescope"
 			local actions = require "telescope.actions"
-			--+ if !danin
+			--+ if sergey | julian
 			local borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" }
 			--+ end
 
 			telescope.setup {
 				defaults = {
-					--+ if !danin
+					--+ if sergey | julian
 					borderchars = borderchars,
 					layout_config = { height = 0.7 },
 					--+ end
@@ -200,7 +196,7 @@ require "lazy".setup({
 				"zig",
 				--+ if sergey
 				"norsu",
-				--+ else
+				--+ else if julian | danin
 				"bash",
 				"dockerfile",
 				"java",
@@ -271,11 +267,11 @@ require "lazy".setup({
 				},
 				float = {
 					source = "always",
-					--+ if !danin
+					--+ if sergey | julian
 					border = "single"
 					--+ end
 				},
-				--+ if !julian
+				--+ if sergey | daniel
 				signs = {
 					text = {
 						[vim.diagnostic.severity.ERROR] = "",
@@ -312,10 +308,10 @@ require "lazy".setup({
 						--+ end
 					},
 					format = function(entry, item)
-						--+ if !danin
+						--+ if sergey | julian
 						local icon = kind_icons[item.kind] or ""
 						item.kind = " " .. icon .. " "
-						--+ else
+						--+ else if danin
 						item.kind = kind_icons[item.kind] .. " " .. item.kind
 						item.menu = ({
 							buffer = "[buf]",
@@ -334,7 +330,7 @@ require "lazy".setup({
 					["<c-x>"] = cmp.mapping.abort(),
 					--+ if sergey
 					["<tab>"] = cmp.mapping.confirm { select = true },
-					--+ else
+					--+ else if julian | danin
 					["<cr>"] = cmp.mapping.confirm { select = true },
 					--+ end
 				},
@@ -344,12 +340,12 @@ require "lazy".setup({
 				sources = {
 					{ name = "nvim_lsp" },
 					{ name = "buffer" },
-					--+ if !sergey
+					--+ if danin | julian
 					{ name = "nvim_lsp_signature_help" }
 					--+ end
 				},
 				view = { entries = "custom" },
-				--+ if !danin
+				--+ if sergey | julian
 				window = {
 					completion = { border = "single", side_padding = 0, col_offset = 1 },
 					documentation = { border = "single" }
@@ -359,14 +355,14 @@ require "lazy".setup({
 		end
 	},
 
-	--+ if !julian
+	--+ if sergey | danin
 	-- show function signature when writing them out
 	{
 		"ray-x/lsp_signature.nvim",
 		event = "InsertEnter",
 		opts = {
 			bind = true,
-			--+ if !danin
+			--+ if sergey | julian
 			handler_opts = { border = "single" },
 			--+ end
 			hint_enable = false
@@ -384,7 +380,7 @@ require "lazy".setup({
 	},
 	--+ end
 
-	--+ if !julian
+	--+ if sergey | danin
 	-- lsp loading notification
 	{
 		"j-hui/fidget.nvim",
@@ -430,7 +426,7 @@ require "lazy".setup({
 		"norcalli/nvim-colorizer.lua",
 		--+ if sergey
 		event = "VeryLazy",
-		--+ else
+		--+ else if julian | danin
 		config = function()
 			vim.opt.termguicolors = true
 			require "colorizer".setup()
@@ -446,7 +442,7 @@ require "lazy".setup({
 			preset = "helix",
 			icons = { mappings = false },
 			delay = 300,
-			--+ if !danin
+			--+ if sergey | julian
 			win = { border = "single" }
 			--+ end
 		}
@@ -463,7 +459,7 @@ require "lazy".setup({
 	},
 	--+ end
 
-	--+ if !sergey
+	--+ if danin | julian
 	"mfussenegger/nvim-dap",
 
 	-- dap UI
@@ -492,7 +488,7 @@ require "lazy".setup({
 	{
 		"azratul/live-share.nvim",
 		-- dependencies = "jbyuki/instant.nvim",
-		--+ if !sergey
+		--+ if danin | julian
 		lazy = false,
 		--+ end
 		config = function()

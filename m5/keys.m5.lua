@@ -1,11 +1,11 @@
 local vim = vim
 local telescope = require "telescope"
 local builtin = require "telescope.builtin"
---+ if !sergey
+--+ if danin | julian
 local dap = require "dap"
 --+ end
 
---+ if !danin
+--+ if sergey | julian
 --- returns visual mode selection as string
 --- @return string
 local function get_selection()
@@ -150,7 +150,7 @@ require "which-key".add {
 	{ "<leader>gf", builtin.git_files, desc = "Find git-tracked files" },
 	{ "<leader>gs", builtin.git_status, desc = "View git status" },
 	{ "<leader>gl", builtin.git_commits, desc = "Find git commits" },
-	--+ if !julian
+	--+ if sergey | danin
 	{ "<leader>v", group = "gitsigns" },
 	{ "<leader>vb", ":Gitsigns blame<cr>", desc = "Open blame" },
 	{ "<leader>vd", ":Gitsigns diffthis HEAD<cr>", desc = "Diff with HEAD" },
@@ -175,14 +175,14 @@ require "which-key".add {
 			vim.diagnostic.open_float(nil, { focus = false })
 		end, desc = "View full LSP message" },
 	--+ end
-	--+ if !danin
+	--+ if sergey | julian
 	{ "K",
 		function()
 			vim.lsp.buf.hover { border = "single" }
 		end, desc = "Show symbol information" },
 	--+ end
 
-	--+ if !sergey
+	--+ if danin | julian
 	{ "gd", "<c-]>", desc = "Working gd" },
 	--+ end
 
@@ -215,7 +215,7 @@ require "which-key".add {
 		{ "<m-bs>", "<c-w>", desc = "Delete last word" },
 		{ "<m-s-bs>", "<esc>vBc", desc = "Delete last WORD" },
 	},
-	--+ else
+	--+ else if danin | julian
 	{ "<leader>y", ":ColorizerToggle<cr>", desc = "Toggle hex colorizer" },
 	{ "<leader>i",
 		function()
@@ -269,7 +269,7 @@ require "which-key".add {
 		{ "<m-+>", function() vim.cmd "hor resize +4" end, desc = "Grow pane horizontally" }
 	},
 
-	--+ if !sergey
+	--+ if julian | daniel
 	-- DAP
 	{
 		{ "<leader>Dr", dap.run, desc = "DAP run <F4>" },
