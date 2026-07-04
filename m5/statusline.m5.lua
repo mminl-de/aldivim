@@ -1,5 +1,7 @@
 local vim = vim
+--+ if sergey
 local icons = require "nvim-web-devicons"
+--+ end
 
 --+ if julian
 vim.o.statusline = table.concat({
