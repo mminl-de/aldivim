@@ -1,6 +1,8 @@
 local vim = vim
 local telescope = require "telescope"
 local builtin = require "telescope.builtin"
+local actions = require "telescope.actions"
+local action_state = require "telescope.actions.state"
 --+ if danin | julian
 local dap = require "dap"
 --+ end
@@ -48,6 +50,36 @@ local function replace_from_sel_prefilled()
 	vim.api.nvim_feedkeys(keys, "n", false)
 end
 --+ end
+
+--- live telescope's live_grep, but when pressing <s-cr>, opens all matched files
+--- in new buffers
+--- @return nil
+local function custom_live_grep()
+	builtin.live_grep {
+		attach_mappings = function(prompt_bufnr, map)
+			map("i", "<s-cr>", function()
+				local picker = action_state.get_current_picker(prompt_bufnr)
+				if not picker then return end
+
+				actions.close(prompt_bufnr)
+
+				local seen = {}
+				local last_name = nil
+				for entry in picker.manager:iter() do
+					local filename = entry.path or entry.filename
+					if filename and not seen[filename] then
+						seen[filename] = true
+						vim.cmd.badd(filename)
+						last_name = filename
+					end
+				end
+				vim.cmd.edit(last_name)
+			end)
+
+			return true -- whether to keep default mappings
+		end,
+	}
+end
 
 require "which-key".add {
 	--+ if sergey
@@ -97,6 +129,8 @@ require "which-key".add {
 	--+ if sergey
 	{ "<", "<<", desc = "Indent left" },
 	{ ">", ">>", desc = "Indent right" },
+	{ "dp", "dV}", desc = "Delete until end of paragraph" },
+	{ "dP", "dV{", desc = "Delete until start of paragraph" },
 	--+ end
 	{ "<leader><leader>", ":w<cr>", desc = "Save file" },
 	{ "<leader>s", function() vim.wo.wrap = not vim.wo.wrap end, desc = "Toggle wrap" },
@@ -140,8 +174,11 @@ require "which-key".add {
 			builtin.diagnostics { bufnr = 0, line_width = "full" }
 		end, desc = "View LSP diagnostics" },
 	{ "<leader>e", telescope.extensions.file_browser.file_browser, desc = "Browse files" },
-	{ "<leader>f", builtin.find_files, desc = "Find files in this directory" },
-	{ "<leader>/", builtin.live_grep, desc = "Grep in this directory" },
+	{ "<leader>f",
+		function()
+			builtin.find_files { no_ignore = true }
+		end, desc = "Find files in this directory" },
+	{ "<leader>/", custom_live_grep, desc = "Grep in this directory" },
 	--+ if sergey
 	{ "<leader>r", builtin.resume, desc = "Open last Telescope picker" },
 	--+ end
@@ -161,7 +198,6 @@ require "which-key".add {
 
 	-- terminal
 	{ "<leader>t", ":te<cr>i", desc = "Open terminal" },
-	{ "<leader>T", ":te<cr>:se ls=0<cr>a", desc = "Enter hacker mode" },
 
 	-- lsp
 	--+ if sergey

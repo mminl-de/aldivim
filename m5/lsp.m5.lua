@@ -36,9 +36,17 @@ load_lsps {
 		}
 	},
 	{ name = "lua_ls" },
+	{ name = "pyright" },
 	{ name = "rust_analyzer" },
 	{ name = "ts_ls" },
-	{ name = "zls" },
+	-- TODO { name = "zls" },
+	{
+		name = "zigscient",
+		config = {
+			cmd = { "zigscient" },
+			filetypes = { "zig", "zon" }
+		}
+	},
 
 	--+ if sergey | julian
 	{
@@ -63,10 +71,13 @@ load_lsps {
 
 	--+ if danin | julian
 	{ name = "jdtls" },
-	{ name = "pyright" },
 	--+ end
 
 	--+ if julian
-	{ name = "org" }
+	{ name = "org" },
+	--+ end
+
+	--+ if sergey
+	{ name = "ols" }
 	--+ end
 }
