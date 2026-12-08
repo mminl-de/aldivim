@@ -95,7 +95,7 @@ require "which-key".add {
 	-- other configs
 	{ "<leader>,", group = "config" },
 	{ "<leader>,f", ":e ~/.config/fish/config.fish<cr>", desc = "Open shell config" },
-	{ "<leader>,s", ":e ~/.config/sway/config<cr>", desc = "Open window manager config" },
+	{ "<leader>,w", ":e ~/.config/mango/config.conf<cr>", desc = "Open window manager config" },
 
 	-- norsu
 	{ "<leader>w", group = "norsu" },
@@ -181,6 +181,8 @@ require "which-key".add {
 	{ "<leader>/", custom_live_grep, desc = "Grep in this directory" },
 	--+ if sergey
 	{ "<leader>r", builtin.resume, desc = "Open last Telescope picker" },
+	--+ else if julian
+	{ "<leader>a", builtin.resume, desc = "Open last Telescope picker" },
 	--+ end
 	{ "<leader>g", group = "git" },
 	{ "<leader>gb", builtin.git_branches, desc = "Find git branches" },

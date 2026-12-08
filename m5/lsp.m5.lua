@@ -63,7 +63,7 @@ load_lsps {
 		name = "tinymist",
 		config = {
 			cmd = { "tinymist" },
-			filetypes = { "typst" },
+			filetypes = { "typst", "typ" },
 			root_markers = { ".git" }
 		}
 	},
