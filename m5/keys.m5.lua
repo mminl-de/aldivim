@@ -1,8 +1,10 @@
 local vim = vim
 local telescope = require "telescope"
 local builtin = require "telescope.builtin"
+--+ if sergey
 local actions = require "telescope.actions"
 local action_state = require "telescope.actions.state"
+--+ end
 --+ if danin | julian
 local dap = require "dap"
 --+ end
@@ -51,6 +53,7 @@ local function replace_from_sel_prefilled()
 end
 --+ end
 
+--+ if sergey
 --- live telescope's live_grep, but when pressing <s-cr>, opens all matched files
 --- in new buffers
 --- @return nil
@@ -80,6 +83,7 @@ local function custom_live_grep()
 		end,
 	}
 end
+--+ end
 
 require "which-key".add {
 	--+ if sergey
@@ -178,7 +182,11 @@ require "which-key".add {
 		function()
 			builtin.find_files { no_ignore = true }
 		end, desc = "Find files in this directory" },
+	--+ if sergey
 	{ "<leader>/", custom_live_grep, desc = "Grep in this directory" },
+	--+ else
+	{ "<leader>/", builtin.live_grep, desc = "Grep in this directory" },
+	--+ end
 	--+ if sergey
 	{ "<leader>r", builtin.resume, desc = "Open last Telescope picker" },
 	--+ else if julian
