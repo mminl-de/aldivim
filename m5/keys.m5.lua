@@ -177,7 +177,15 @@ require "which-key".add {
 		function()
 			builtin.diagnostics { bufnr = 0, line_width = "full" }
 		end, desc = "View LSP diagnostics" },
+
+	--+ if julian | sergey
+	{ "<leader>e",
+		function()
+			telescope.extensions.file_browser.file_browser { respect_gitignore = false }
+		end, desc = "Browse files" },
+	--+ else
 	{ "<leader>e", telescope.extensions.file_browser.file_browser, desc = "Browse files" },
+	--+ end
 	{ "<leader>f",
 		function()
 			builtin.find_files { no_ignore = true }
