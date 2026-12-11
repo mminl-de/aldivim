@@ -69,7 +69,7 @@ opt.scrolloff = 5
 --+ end
 
 -- column rulers
-opt.colorcolumn = { 80, 90 }
+opt.colorcolumn = "80,90"
 
 -- languages
 --+ if sergey
