@@ -132,6 +132,7 @@ require "lazy".setup({
 		config = function()
 			local telescope = require "telescope"
 			local actions = require "telescope.actions"
+    		local fb_actions = require "telescope".extensions.file_browser.actions
 			--+ if sergey | julian
 			local borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" }
 			--+ end
@@ -142,7 +143,17 @@ require "lazy".setup({
 					borderchars = borderchars,
 					layout_config = { height = 0.7 },
 					--+ end
+					--+ if julian
+					mappings = {
+						i = {
+							["<esc>"] = actions.close,
+							["<C-r>"] = fb_actions.rename,
+							["<C-a>"] = fb_actions.toggle_all,
+						}
+					},
+					--+ else
 					mappings = { i = { ["<esc>"] = actions.close, } }
+					--+ end
 				},
 				pickers = {
 					colorscheme = {
