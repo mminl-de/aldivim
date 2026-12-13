@@ -282,7 +282,7 @@ require "lazy".setup({
 					border = "single"
 					--+ end
 				},
-				--+ if sergey | daniel
+				--+ if sergey | danin
 				signs = {
 					text = {
 						[vim.diagnostic.severity.ERROR] = "",

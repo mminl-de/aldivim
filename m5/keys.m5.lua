@@ -323,7 +323,7 @@ require "which-key".add {
 		{ "<m-+>", function() vim.cmd "hor resize +4" end, desc = "Grow pane horizontally" }
 	},
 
-	--+ if julian | daniel
+	--+ if julian | danin
 	-- DAP
 	{
 		{ "<leader>Dr", dap.run, desc = "DAP run <F4>" },
